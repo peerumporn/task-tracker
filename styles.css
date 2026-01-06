@@ -36,7 +36,7 @@ h1 {
 .add-task {
     display: flex;
     gap: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 #taskInput {
@@ -70,6 +70,41 @@ h1 {
 
 #addBtn:active {
     transform: scale(0.98);
+}
+
+/* Filter Tabs */
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filter-tab {
+    flex: 1;
+    padding: 10px 16px;
+    background: #f8f9fa;
+    color: #666;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-tab:hover {
+    background: #e9ecef;
+    color: #333;
+}
+
+.filter-tab.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.filter-tab:active {
+    transform: scale(0.97);
 }
 
 /* รายการ Tasks */
