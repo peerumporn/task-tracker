@@ -1,5 +1,6 @@
 // ==================== ตัวแปรหลัก ====================
 let tasks = []; // เก็บข้อมูล tasks ทั้งหมด
+let currentFilter = 'all'; // ตัวกรองปัจจุบัน: 'all', 'active', 'done'
 
 // ==================== DOM Elements ====================
 const taskInput = document.getElementById('taskInput');
@@ -7,6 +8,7 @@ const addBtn = document.getElementById('addBtn');
 const taskList = document.getElementById('taskList');
 const taskCount = document.getElementById('taskCount');
 const completedCount = document.getElementById('completedCount');
+const filterTabs = document.querySelectorAll('.filter-tab');
 
 // ==================== ฟังก์ชันจัดการ localStorage ====================
 
@@ -70,22 +72,53 @@ function toggleTask(id) {
     }
 }
 
+// ==================== ฟังก์ชันกรอง Tasks ====================
+
+// กรอง tasks ตามตัวเลือกปัจจุบัน
+function getFilteredTasks() {
+    if (currentFilter === 'active') {
+        return tasks.filter(task => !task.completed);
+    } else if (currentFilter === 'done') {
+        return tasks.filter(task => task.completed);
+    }
+    return tasks; // 'all'
+}
+
+// เปลี่ยนตัวกรอง
+function setFilter(filter) {
+    currentFilter = filter;
+
+    // อัปเดต UI ของ tabs
+    filterTabs.forEach(tab => {
+        if (tab.dataset.filter === filter) {
+            tab.classList.add('active');
+        } else {
+            tab.classList.remove('active');
+        }
+    });
+
+    renderTasks();
+}
+
 // ==================== ฟังก์ชันแสดงผล ====================
 
-// แสดงรายการ tasks ทั้งหมด
+// แสดงรายการ tasks ตามตัวกรอง
 function renderTasks() {
     // ล้าง list เดิม
     taskList.innerHTML = '';
 
+    // กรอง tasks
+    const filteredTasks = getFilteredTasks();
+
     // ถ้าไม่มี task แสดงข้อความว่าง
-    if (tasks.length === 0) {
+    if (filteredTasks.length === 0) {
         taskList.innerHTML = '<li class="empty-state">ยังไม่มีงานในรายการ</li>';
         updateStats();
         return;
     }
 
     // วนสร้าง task items
-    tasks.forEach(task => {
+    filteredTasks.forEach(task => {
         const li = document.createElement('li');
         li.className = 'task-item';
         if (task.completed) {
@@ -139,6 +172,13 @@ taskInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
         addTask();
     }
+});
+
+// กดปุ่ม filter tabs
+filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        setFilter(tab.dataset.filter);
+    });
 });
 
 // ==================== เริ่มต้นแอป ====================
